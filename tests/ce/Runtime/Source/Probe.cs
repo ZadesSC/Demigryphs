@@ -168,8 +168,8 @@ public sealed class CeScene : GameComponent
                 float blunt = apparel.GetStatValue(StatDefOf.ArmorRating_Blunt);
                 float expectedSharp = d.defName.EndsWith("Helm") ? (d.defName.Contains("Hunter") ? 3.75f : d.defName == "pphhyy_Human_DemigyryphHelm" ? 3f : 3.5f)
                     : d.defName.EndsWith("Shield") ? (d.defName == "pphhyy_Human_DemigyryphShield" ? 7f : 8f)
-                    : d.defName.EndsWith("Banner") ? .05f : d.defName.Contains("leatherArmor") ? .4f : d.defName.Contains("_PlateArmor") ? 4.5f : 5f;
-                float expectedBlunt = expectedSharp * (stuff == ThingDefOf.Steel ? 1.5f : .8f);
+                    : d.defName.EndsWith("Banner") ? .4f : d.defName.Contains("leatherArmor") ? 3.2f : d.defName.Contains("_PlateArmor") ? 4.5f : 5f;
+                float expectedBlunt = expectedSharp * (stuff == ThingDefOf.Steel ? 1.5f : .2f);
                 CeProbe.Check(Math.Abs(sharp - expectedSharp) < .0001f && Math.Abs(blunt - expectedBlunt) < .0001f, d.defName + " armor sharp=" + sharp + " blunt=" + blunt);
                 if (apparel is CombatExtended.Apparel_Shield)
                 {
@@ -183,6 +183,21 @@ public sealed class CeScene : GameComponent
                     CeProbe.Check(d.GetModExtension<ShieldDefExtension>().PartIsCoveredByShield(wearer.RaceProps.body.AllParts.First(p => p.def == BodyPartDefOf.Hand), false), d.defName + " hand protected");
                     CeProbe.Check(apparel.SpecialDisplayStats().Any(), d.defName + " info card");
                 }
+            }
+            foreach (var name in new[] { "pphhyy_Leather_Demigryph", "pphhyy_WarmLeather_Demigryph", "pphhyy_coldLeather_Demigryph" })
+            {
+                var leather = ThingDef.Named(name);
+                float sharpPower = leather.GetStatValueAbstract(StatDefOf.StuffPower_Armor_Sharp);
+                float bluntPower = leather.GetStatValueAbstract(StatDefOf.StuffPower_Armor_Blunt);
+                CeProbe.Check(Math.Abs(sharpPower - .4f) < .0001f && Math.Abs(bluntPower - .08f) < .0001f, name + " stuff power sharp=" + sharpPower + " blunt=" + bluntPower);
+            }
+            foreach (var (name, expected) in new[] { ("Apparel_Parka", 1.6f), ("Apparel_Duster", 2f) })
+            {
+                var item = ThingMaker.MakeThing(ThingDef.Named(name), ThingDef.Named("pphhyy_Leather_Demigryph"));
+                item.TryGetComp<CompQuality>()?.SetQuality(QualityCategory.Normal, ArtGenerationContext.Outsider);
+                float sharp = item.GetStatValue(StatDefOf.ArmorRating_Sharp);
+                float blunt = item.GetStatValue(StatDefOf.ArmorRating_Blunt);
+                CeProbe.Check(Math.Abs(sharp - expected) < .0001f && Math.Abs(blunt - expected * .2f) < .0001f, name + " Demigryph leather armor sharp=" + sharp + " blunt=" + blunt);
             }
             Find.CameraDriver.SetRootPosAndSize(map.Center.ToVector3Shifted(), 16f);
             sceneReady = true;
