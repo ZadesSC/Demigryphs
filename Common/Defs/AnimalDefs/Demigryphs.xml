@@ -27,7 +27,7 @@
 
   <ThingDef ParentName="LeatherBase">
     <defName>pphhyy_coldLeather_Demigryph</defName>
-    <label>Demigryph Artic fur</label>
+    <label>Demigryph Arctic fur</label>
     <description>A soft furry pelt harvested from a Demigryph. It is difficult to pierce and insulates well against cold.</description>
     <graphicData>
       <color>(247,247,247)</color>

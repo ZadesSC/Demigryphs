@@ -6,7 +6,9 @@ Coverage includes all nine breeds, their quadruped collision shapes and melee to
 
 ## Values
 
-The starting balance follows CE 16.7.4.0's Demigryph compatibility: breed-specific melee damage, cooldown, penetration and combat chances; leather sharp/blunt stuff power 0.05/0.04; helmet armor multipliers 3–3.75; leather barding multiplier 8; plate barding 4.5–5. Helmets all receive bulk/worn bulk 6/1. Animal armor uses 3/1 for leather and 17.5/3.5 for plate, consistently across both frameworks.
+The starting balance follows CE 16.7.4.0's Demigryph compatibility: breed-specific melee damage, cooldown, penetration and combat chances; helmet armor multipliers 3–3.75; leather barding multiplier 8; plate barding 4.5–5. Helmets all receive bulk/worn bulk 6/1. Animal armor uses 3/1 for leather and 17.5/3.5 for plate, consistently across both frameworks.
+
+All three Demigryph leathers use sharp/blunt stuff power 0.4/0.08, raised from CE's 0.05/0.04: about 80% of CE devilstrand (0.5/0.1) and two-thirds of CE's Medieval Overhaul griffon leather (0.6/0.12). At normal quality this gives a CE parka 1.6 mm RHA / 0.32 MPa and a duster 2.0 mm / 0.4 MPa. Demigryph-leather barding (multiplier 8) resolves to 3.2 mm / 0.64 MPa, and a Demigryph-leather banner (multiplier 1) to 0.4 mm / 0.08 MPa.
 
 Natural hide armor is balanced as a weaker Medieval Overhaul griffon, with lighter protection for Cheetah and Vulture and heavier protection for Tiger and Daermigryph. Vanilla values are percentages; CE sharp values are mm RHA, blunt values are MPa, and heat values are percentages. These ratings are separate from CE's calculated body-part resistance and are proposed starting balance, not a gameplay-tested balance result.
 
